@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            margin-top: 50px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card p-4">
+                <h2 class="text-center text-primary">
+                    Password Strength Checker
+                </h2>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        Enter Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        class="form-control"
+                        placeholder="Enter password">
+                </div>
+
+                <button class="btn btn-primary w-100" onclick="checkPassword()">
+                    Check Strength
+                </button>
+
+                <div id="result" class="mt-4"></div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function checkPassword() {
+
+    let password = document.getElementById("password").value;
+    let score = 0;
+
+    if(password.length >= 8) score++;
+    if(/[A-Z]/.test(password)) score++;
+    if(/[a-z]/.test(password)) score++;
+    if(/[0-9]/.test(password)) score++;
+    if(/[!@#$%^&*(),.?":{}|<>]/.test(password)) score++;
+
+    let strength = "";
+    let color = "";
+
+    if(score <= 2){
+        strength = "Weak";
+        color = "danger";
+    }
+    else if(score <= 4){
+        strength = "Medium";
+        color = "warning";
+    }
+    else{
+        strength = "Strong";
+        color = "success";
+    }
+
+    document.getElementById("result").innerHTML =
+    `
+    <div class="alert alert-${color}">
+        <strong>Password Strength:</strong> ${strength}
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar bg-${color}"
+             style="width:${score * 20}%">
+             ${score}/5
+        </div>
+    </div>
+    `;
+}
+</script>
+
+</body>
+</html>
